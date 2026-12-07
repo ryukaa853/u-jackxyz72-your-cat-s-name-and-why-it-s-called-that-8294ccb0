@@ -22,7 +22,7 @@ function checkLine(line: string): void {
     throw new Error(`line must be 1-280 chars, got ${line.length}`);
   }
   if (!line.trim()) {
-    throw new Error('line must not be blank or whitespace-only');
+    throw new Error('line must contain at least one non-whitespace character (a blank or whitespace-only line scores nothing)');
   }
   if (line.includes('\n') || line.includes('\r') || line.includes('\t')) {
     throw new Error('line must be exactly one line (no newline or tab)');
